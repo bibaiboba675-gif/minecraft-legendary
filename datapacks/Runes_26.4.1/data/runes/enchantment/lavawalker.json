@@ -1,0 +1,31 @@
+{
+  "description": {
+    "text": "Лавоход",
+    "color": "red"
+  },
+  "supported_items": "#minecraft:foot_armor",
+  "weight": 1,
+  "max_level": 2,
+  "min_cost": {
+    "base": 20,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "feet"
+  ],
+  "effects": {
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "runes:lava_tick"
+        }
+      }
+    ]
+  }
+}

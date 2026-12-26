@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "legendary.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AnvilRules",
+    "SmithingRules",
+    "CraftingRules",
+    "TotemRules"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

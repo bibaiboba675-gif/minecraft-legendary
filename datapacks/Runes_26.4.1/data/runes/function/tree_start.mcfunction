@@ -1,0 +1,27 @@
+scoreboard players set #tree rn_tmp 0
+execute positioned ~-1 ~-1 ~-1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~-1 ~-1 ~0 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~-1 ~-1 ~1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~-1 ~0 ~-1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~-1 ~0 ~0 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~-1 ~0 ~1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~-1 ~1 ~-1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~-1 ~1 ~0 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~-1 ~1 ~1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~0 ~-1 ~-1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~0 ~-1 ~0 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~0 ~-1 ~1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~0 ~0 ~-1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~0 ~0 ~1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~0 ~1 ~-1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~0 ~1 ~0 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~0 ~1 ~1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~1 ~-1 ~-1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~1 ~-1 ~0 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~1 ~-1 ~1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~1 ~0 ~-1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~1 ~0 ~0 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~1 ~0 ~1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~1 ~1 ~-1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~1 ~1 ~0 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit
+execute positioned ~1 ~1 ~1 if block ~ ~ ~ #minecraft:logs run function runes:tree_visit

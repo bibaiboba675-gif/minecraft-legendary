@@ -1,0 +1,1 @@
+{"required":true,"package":"legendaryupdate","compatibilityLevel":"JAVA_21","mixins":["UpdateSignal"],"injectors":{"defaultRequire":1}}

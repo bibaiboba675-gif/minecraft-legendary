@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"legendary_update","version":"1.0.0","name":"Legendary Update","environment":"server","mixins":["legendary_update.mixins.json"],"depends":{"fabricloader":">=0.20.1","minecraft":"26.4.1","java":">=25"}}

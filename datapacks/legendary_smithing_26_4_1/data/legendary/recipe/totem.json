@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "minecraft:totem_of_undying",
+  "addition": "minecraft:netherite_ingot",
+  "result": {
+    "id": "minecraft:totem_of_undying",
+    "components": {
+      "minecraft:custom_data": {
+        "legendary": true
+      },
+      "minecraft:rarity": "epic",
+      "minecraft:item_name": {
+        "text": "Легендарный тотем (осталось 2)",
+        "color": "gold",
+        "italic": false
+      }
+    }
+  }
+}

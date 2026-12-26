@@ -1,0 +1,16 @@
+execute if block ~-2 ~ ~-2 minecraft:air if block ~-2 ~-0.1 ~-2 minecraft:lava run setblock ~-2 ~-0.1 ~-2 minecraft:obsidian
+execute if block ~-2 ~ ~-1 minecraft:air if block ~-2 ~-0.1 ~-1 minecraft:lava run setblock ~-2 ~-0.1 ~-1 minecraft:obsidian
+execute if block ~-2 ~ ~0 minecraft:air if block ~-2 ~-0.1 ~0 minecraft:lava run setblock ~-2 ~-0.1 ~0 minecraft:obsidian
+execute if block ~-2 ~ ~1 minecraft:air if block ~-2 ~-0.1 ~1 minecraft:lava run setblock ~-2 ~-0.1 ~1 minecraft:obsidian
+execute if block ~-2 ~ ~2 minecraft:air if block ~-2 ~-0.1 ~2 minecraft:lava run setblock ~-2 ~-0.1 ~2 minecraft:obsidian
+execute if block ~-1 ~ ~-2 minecraft:air if block ~-1 ~-0.1 ~-2 minecraft:lava run setblock ~-1 ~-0.1 ~-2 minecraft:obsidian
+execute if block ~-1 ~ ~2 minecraft:air if block ~-1 ~-0.1 ~2 minecraft:lava run setblock ~-1 ~-0.1 ~2 minecraft:obsidian
+execute if block ~0 ~ ~-2 minecraft:air if block ~0 ~-0.1 ~-2 minecraft:lava run setblock ~0 ~-0.1 ~-2 minecraft:obsidian
+execute if block ~0 ~ ~2 minecraft:air if block ~0 ~-0.1 ~2 minecraft:lava run setblock ~0 ~-0.1 ~2 minecraft:obsidian
+execute if block ~1 ~ ~-2 minecraft:air if block ~1 ~-0.1 ~-2 minecraft:lava run setblock ~1 ~-0.1 ~-2 minecraft:obsidian
+execute if block ~1 ~ ~2 minecraft:air if block ~1 ~-0.1 ~2 minecraft:lava run setblock ~1 ~-0.1 ~2 minecraft:obsidian
+execute if block ~2 ~ ~-2 minecraft:air if block ~2 ~-0.1 ~-2 minecraft:lava run setblock ~2 ~-0.1 ~-2 minecraft:obsidian
+execute if block ~2 ~ ~-1 minecraft:air if block ~2 ~-0.1 ~-1 minecraft:lava run setblock ~2 ~-0.1 ~-1 minecraft:obsidian
+execute if block ~2 ~ ~0 minecraft:air if block ~2 ~-0.1 ~0 minecraft:lava run setblock ~2 ~-0.1 ~0 minecraft:obsidian
+execute if block ~2 ~ ~1 minecraft:air if block ~2 ~-0.1 ~1 minecraft:lava run setblock ~2 ~-0.1 ~1 minecraft:obsidian
+execute if block ~2 ~ ~2 minecraft:air if block ~2 ~-0.1 ~2 minecraft:lava run setblock ~2 ~-0.1 ~2 minecraft:obsidian

@@ -1,0 +1,8 @@
+give @s minecraft:enchanted_book[stored_enchantments={"runes:drill":1}]
+give @s minecraft:enchanted_book[stored_enchantments={"magnet_tools:magnet":1}]
+give @s minecraft:enchanted_book[stored_enchantments={"enchanted_tools:indestructible":1}]
+give @s minecraft:enchanted_book[stored_enchantments={"runes:soul":1}]
+give @s minecraft:enchanted_book[stored_enchantments={"runes:night_vision":1}]
+give @s minecraft:enchanted_book[stored_enchantments={"runes:autosmelt":1}]
+give @s minecraft:enchanted_book[stored_enchantments={"runes:lumberjack":1}]
+give @s minecraft:enchanted_book[stored_enchantments={"runes:lavawalker":1}]
