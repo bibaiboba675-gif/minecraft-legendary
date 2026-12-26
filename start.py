@@ -133,7 +133,9 @@ def run():
         restore(STATE/"backups"/JOURNAL.read_text())
         sys.exit("Startup not confirmed. Files restored. Check logs/latest.log.")
     if pending and (session/"restart").exists() and proc.returncode == 0:
+        shutil.rmtree(session)
         return pending
+    shutil.rmtree(session)
     sys.exit(proc.returncode)
 
 def main():
@@ -152,6 +154,17 @@ def main():
     if not Path(args.jar).is_file():
         sys.exit("Run from the server directory and specify --jar")
     (STATE/"blocked").mkdir(parents=True,exist_ok=True)
+    lock = (STATE/"launcher.lock").open("a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+        else:
+            import fcntl
+            fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit("Launcher is already running")
     if JOURNAL.exists():
         restore(STATE/"backups"/JOURNAL.read_text())
         return
@@ -162,6 +175,8 @@ def main():
         restore(STATE/"backups"/current())
         return
     update = check()
+    if not update and not current():
+        sys.exit("No usable version available")
     while True:
         if update:
             install(update)
