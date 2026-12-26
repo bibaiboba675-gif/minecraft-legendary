@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": "minecraft:netherite_block",
+    "B": "minecraft:crying_obsidian",
+    "C": "minecraft:copper_block"
+  },
+  "result": {
+    "id": "minecraft:heavy_core",
+    "components": {
+      "minecraft:custom_data": {
+        "legendary": true
+      },
+      "minecraft:rarity": "epic",
+      "minecraft:item_name": {
+        "text": "Легендарный: ",
+        "color": "gold",
+        "italic": false,
+        "extra": [
+          {
+            "translate": "item.minecraft.heavy_core"
+          }
+        ]
+      }
+    }
+  }
+}
