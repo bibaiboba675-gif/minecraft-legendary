@@ -28,6 +28,23 @@ public abstract class UpdateSignal {
         MinecraftServer server = (MinecraftServer)(Object)this;
         try {
             if (!Files.exists(root.resolve("ready"))) Files.createFile(root.resolve("ready"));
+            if (Files.deleteIfExists(root.resolve("reload"))) {
+                try {
+                    var packs = server.getPackRepository();
+                    packs.reload();
+                    server.reloadResources(java.util.List.copyOf(packs.getSelectedIds())).whenComplete((ok,error) -> {
+                        if (error != null) error.printStackTrace();
+                        try {
+                            Files.createFile(root.resolve(error == null ? "loaded" : "failed"));
+                        } catch (IOException failure) {
+                            failure.printStackTrace();
+                        }
+                    });
+                } catch (RuntimeException failure) {
+                    failure.printStackTrace();
+                    Files.createFile(root.resolve("failed"));
+                }
+            }
             if (!Files.exists(root.resolve("pending"))) return;
             if (legendary$deadline == 0) legendary$deadline = now + 300000;
             int seconds = (int)((legendary$deadline - now + 999) / 1000);

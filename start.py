@@ -1,5 +1,5 @@
 """Run from the dedicated server directory. Requires Python 3.10+ and Git."""
-import argparse, io, json, os, shutil, subprocess, sys, time, uuid, zipfile
+import re, filecmp, argparse, io, json, os, shutil, subprocess, sys, time, uuid, zipfile
 from pathlib import Path
 
 REPO = "https://github.com/bibaiboba675-gif/minecraft-legendary.git"
@@ -41,16 +41,27 @@ def prepare():
                     content = archive.read(file)
                     if rel.endswith((".json",".mcmeta")):
                         json.loads(content)
-                    out.writestr(rel,content)
+                    out.writestr(zipfile.ZipInfo(rel),content,zipfile.ZIP_DEFLATED)
                 if "pack.mcmeta" not in out.namelist():
                     raise ValueError(name)
-        for name in MODS:
+        jars = {f[5:] for f in archive.namelist() if f.startswith("mods/") and f.endswith(".jar")}
+        if not set(MODS) <= jars:
+            raise ValueError("Missing required mod")
+        for name in jars:
+            if not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.+-]*[.]jar",name):
+                raise ValueError(name)
             jar = stage/name
             jar.write_bytes(archive.read("mods/"+name))
             with zipfile.ZipFile(jar) as z:
-                if z.testzip() or json.loads(z.read("fabric.mod.json"))["id"] != name.split("_fabric")[0].removesuffix(".jar"):
+                if z.testzip() or not json.loads(z.read("fabric.mod.json"))["id"]:
                     raise ValueError(name)
-    return sha, stage
+    old = set(json.loads((STATE/"managed.json").read_text())) if (STATE/"managed.json").exists() else set()
+    for name in jars | old:
+        targets[name] = Path("mods")/name
+    changed = [name for name in [*(p.name for p in stage.iterdir()), *(old-jars)]
+               if not (stage/name).exists() or not targets[name].exists()
+               or not filecmp.cmp(stage/name,targets[name],shallow=False)]
+    return sha, stage, changed, sorted(jars), sorted(old)
 
 def write(file, value):
     tmp = file.with_suffix(".tmp")
@@ -65,33 +76,40 @@ def copy(src,dest):
 
 def restore(backup):
     meta = json.loads((backup/"info.json").read_text())
-    for name,dest in targets.items():
+    for name in meta["changed"]:
+        dest = targets[name] if name.endswith(".zip") else Path("mods")/name
         if (backup/name).exists():
             copy(backup/name,dest)
         elif name in meta["absent"]:
             dest.unlink(missing_ok=True)
         else:
             raise RuntimeError("Missing backup: "+name)
+    write(STATE/"managed.json",json.dumps(meta["old"]))
     write(ACTIVE,meta["previous"])
     (STATE/"blocked"/meta["new"]).touch()
     JOURNAL.unlink(missing_ok=True)
     print("Restored",meta["previous"],flush=True)
 
 def install(update):
-    sha, stage = update
+    sha, stage, changed, jars, old = update
     backup = STATE/"backups"/sha
     backup.mkdir(parents=True,exist_ok=False)
     absent = []
-    for name,dest in targets.items():
+    for name in changed:
+        dest = targets[name]
         if dest.exists():
             shutil.copyfile(dest,backup/name)
         else:
             absent.append(name)
-    write(backup/"info.json",json.dumps(dict(previous=current(),new=sha,absent=absent)))
+    write(backup/"info.json",json.dumps(dict(previous=current(),new=sha,absent=absent,changed=changed,old=old)))
     write(JOURNAL,sha)
     try:
-        for name,dest in targets.items():
-            copy(stage/name,dest)
+        for name in changed:
+            if (stage/name).exists():
+                copy(stage/name,targets[name])
+            else:
+                targets[name].unlink(missing_ok=True)
+        write(STATE/"managed.json",json.dumps(jars))
         write(ACTIVE,sha)
         print("Installed",sha,flush=True)
     except BaseException:
@@ -114,16 +132,38 @@ def run():
     proc = subprocess.Popen([args.java,*args.jvm,"-Dlegendary.session="+session.name,
                              "-jar",args.jar,"nogui"])
     pending = None
+    loading = False
     poll = time.monotonic()+120
     while proc.poll() is None:
         try:
             if (session/"ready").exists():
-                JOURNAL.unlink(missing_ok=True)
-                if args.auto and not pending and time.monotonic() >= poll:
+                if loading:
+                    if (session/"failed").exists():
+                        (session/"failed").unlink()
+                        restore(STATE/"backups"/current())
+                        loading = False
+                    elif (session/"loaded").exists():
+                        (session/"loaded").unlink()
+                        loading = False
+                if not loading:
+                    JOURNAL.unlink(missing_ok=True)
+                if not loading and args.auto and not pending and time.monotonic() >= poll:
                     pending = check()
                     if pending and proc.poll() is None:
-                        (session/"pending").touch()
-                        print("Restart scheduled:",pending[0],flush=True)
+                        if any(n.endswith(".jar") for n in pending[2]):
+                            (session/"pending").touch()
+                            print("Restart scheduled:",pending[0],flush=True)
+                        else:
+                            try:
+                                install(pending)
+                                if pending[2]:
+                                    (session/"reload").touch()
+                                    loading = True
+                                else:
+                                    JOURNAL.unlink(missing_ok=True)
+                            except OSError as exc:
+                                print("Live update failed:",exc,flush=True)
+                            pending = None
                     poll = time.monotonic()+120
             time.sleep(1)
         except KeyboardInterrupt:
