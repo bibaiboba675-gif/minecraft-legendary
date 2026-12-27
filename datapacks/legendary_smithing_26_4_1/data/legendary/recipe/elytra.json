@@ -1,22 +1,22 @@
 {
   "type": "minecraft:smithing_transform",
   "template": "minecraft:netherite_upgrade_smithing_template",
-  "base": "minecraft:netherite_horse_armor",
+  "base": "minecraft:elytra",
   "addition": "minecraft:netherite_ingot",
   "result": {
-    "id": "minecraft:netherite_horse_armor",
+    "id": "minecraft:elytra",
     "components": {
       "minecraft:custom_data": {
         "legendary": true
       },
       "minecraft:rarity": "epic",
       "minecraft:item_name": {
-        "text": "Легендарный: ",
+        "text": "Легендарные ",
         "color": "gold",
         "italic": false,
         "extra": [
           {
-            "translate": "item.minecraft.netherite_horse_armor"
+            "translate": "item.minecraft.elytra"
           }
         ]
       }
