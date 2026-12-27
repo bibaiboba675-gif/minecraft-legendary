@@ -19,6 +19,11 @@
             "translate": "item.minecraft.netherite_helmet"
           }
         ]
+      },
+      "minecraft:equippable": {
+        "slot": "head",
+        "asset_id": "legendary:obsidian",
+        "equip_sound": "minecraft:item.armor.equip_netherite"
       }
     }
   }

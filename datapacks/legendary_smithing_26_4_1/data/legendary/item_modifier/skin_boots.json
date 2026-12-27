@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:set_components",
+  "components": {
+    "minecraft:equippable": {
+      "slot": "feet",
+      "asset_id": "legendary:obsidian",
+      "equip_sound": "minecraft:item.armor.equip_netherite"
+    }
+  }
+}

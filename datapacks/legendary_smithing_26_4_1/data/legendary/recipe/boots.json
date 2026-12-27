@@ -19,6 +19,11 @@
             "translate": "item.minecraft.netherite_boots"
           }
         ]
+      },
+      "minecraft:equippable": {
+        "slot": "feet",
+        "asset_id": "legendary:obsidian",
+        "equip_sound": "minecraft:item.armor.equip_netherite"
       }
     }
   }
