@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "minecraft:trident",
+  "addition": "minecraft:netherite_ingot",
+  "result": {
+    "id": "minecraft:trident",
+    "components": {
+      "minecraft:custom_data": {
+        "legendary": true
+      },
+      "minecraft:rarity": "epic",
+      "minecraft:item_name": {
+        "text": "Легендарный ",
+        "color": "gold",
+        "italic": false,
+        "extra": [
+          {
+            "translate": "item.minecraft.trident"
+          }
+        ]
+      }
+    }
+  }
+}
