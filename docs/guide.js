@@ -27,7 +27,7 @@ const gear=[
  ['sword','Меч','Незеритовый меч'],['short_blade','Клинок','Незеритовый меч'],['spear','Копьё','Незеритовое копьё'],['mace','Булава'],['trident','Трезубец'],['bow','Лук'],['crossbow','Арбалет'],['shield','Щит'],['pickaxe','Кирка','Незеритовая кирка','drill magnet autosmelt'],['axe','Топор','Незеритовый топор','magnet autosmelt lumberjack'],['shovel','Лопата','Незеритовая лопата','drill magnet autosmelt'],['hoe','Мотыга','Незеритовая мотыга','magnet'],['helmet','Шлем','Незеритовый шлем','night_vision'],['chestplate','Нагрудник','Незеритовый нагрудник','reach'],['leggings','Поножи','Незеритовые поножи'],['boots','Ботинки','Незеритовые ботинки','lavawalker'],['elytra','Элитры'],['totem','Тотем','Тотем бессмертия']
 ].map(([id,name,base=name,extra=''])=>({id,name,base,extra,addition:id==='short_blade'?'amethyst_shard':'netherite_ingot'}));
 const surfaces=[['stone','Камень','raw_iron','Рудное железо','1 %','100'],['deepslate','Глубинный сланец','diamond','Алмаз','0,2 %','500'],['netherrack','Незерак','ancient_debris','Древний обломок','0,1 %','1 000']];
-const special=['sword','short_blade','pickaxe','trident'];
+const special=['sword','short_blade','pickaxe','trident','totem'];
 const baseIcons={
  axe:'netherite_axe', boots:'netherite_boots', bow:'bow',
  chestplate:'netherite_chestplate', crossbow:'crossbow', elytra:'elytra',
@@ -92,7 +92,7 @@ document.addEventListener('click',e=>{
 });
 const index=[
  ...books.map(b=>[b.name,'Книга','book-'+b.id,b.tools+' '+gear.filter(g=>g.extra.split(' ').includes(b.id)).map(g=>g.name).join(' ')+' '+b.desc+' книга '+recipes[b.id].map(i=>labels[i]).join(' '),b.id]),
- ...gear.map(g=>[g.name,'Кузница','gear-'+g.id,g.base+' '+labels[g.addition]+' легендарный легендарная легендарные',resultIcon(g.id)]),
+ ...gear.map(g=>[g.name,'Кузница','gear-'+g.id,g.base+(g.id==='totem'?' Кириенко Киреенко ':' ')+labels[g.addition]+' легендарный легендарная легендарные',resultIcon(g.id)]),
  ['Легендарный шаблон','Верстак','template',template.map(k=>labels[k]).join(' '),'template'],
  ...surfaces.map(([id,n,r,out])=>[out,'Добыча','loot',n+' шанс дроп',r]),
  ['Душа Вардена','Добыча','warden','осколок скалк варден хранитель','soul_shard'],['Два яйца дракона','Добыча','egg','факел яйцо','dragon_egg'],['Быстрый листопад','Мир','leaves','листва листья дерево','oak_log'],
