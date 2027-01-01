@@ -181,3 +181,16 @@ dialog::backdrop{background:#060511ca;backdrop-filter:blur(5px)}
 }
 @media(max-width:385px){nav a{font-size:12px}#filters{flex-wrap:wrap}#gallery{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#gear button{display:inline-flex;align-items:center;gap:7px}
+#gear img{width:26px;height:26px}
+#blade th img{width:40px;height:40px;margin-bottom:4px}
+#gear img,.equation img,.slot img,.drop img,.big,.ingredient img,#blade th img,#results img,aside img{filter:drop-shadow(0 0 1px #e4d7ff70) drop-shadow(0 2px 2px #06041080)}
+.slot{background-color:#252035}
+.equation div{background-color:#201c2f}
+.equation div:last-child{background-color:#382e50}
+@media(max-width:600px){
+ #gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gear button{padding:6px;gap:5px}
+ #gear img{width:22px;height:22px}
+}

@@ -1,6 +1,15 @@
 'use strict';
 const $=q=>document.querySelector(q);
-const img=(id,alt='')=>'<img alt="'+alt+'" src="assets/'+id+(id.startsWith('legendary_')?'.png':'.svg')+'">';
+// Карточки различаются по предмету или эффекту. В рецептах у всех чар одна книга.
+const icons={
+ drill:'diamond_pickaxe',magnet:'compass',autosmelt:'furnace',lumberjack:'diamond_axe',
+ indestructible:'diamond_chestplate',soul:'totem_of_undying',lavawalker:'diamond_boots',
+ reach:'ender_pearl',template:'netherite_upgrade_smithing_template'
+};
+function img(id,alt=''){
+ const file=id.startsWith('legendary_')?id:'items/'+(icons[id]||id);
+ return '<img alt="'+alt+'" src="assets/'+file+'.png">';
+}
 const books=[
  ['drill','Бур',1,'Кирки и лопаты','Ломает до девяти блоков за раз в области 3×3.','Смотри прямо для прохода 3×3. Наклони взгляд вверх или вниз минимум на 45°, чтобы копать горизонтальный слой. Бур пропускает воду, лаву и неразрушаемые блоки. Будь осторожен рядом с сундуками и другими постройками.','#57e2e4'],
  ['magnet','Магнит',1,'Инструменты и ножницы','Притягивает добытые предметы прямо к тебе.','Подходит для кирки, топора, лопаты, мотыги и ножниц. Свежая добыча перемещается к ногам и сразу подбирается, если есть место. Уже лежащие вещи остаются на земле.','#ff7779'],
@@ -19,6 +28,15 @@ const gear=[
 ].map(([id,name,base=name,extra=''])=>({id,name,base,extra,addition:id==='short_blade'?'amethyst_shard':'netherite_ingot'}));
 const surfaces=[['stone','Камень','raw_iron','Рудное железо','1 %','100'],['deepslate','Глубинный сланец','diamond','Алмаз','0,2 %','500'],['netherrack','Незерак','ancient_debris','Древний обломок','0,1 %','1 000']];
 const special=['sword','short_blade','pickaxe','trident'];
+const baseIcons={
+ axe:'netherite_axe', boots:'netherite_boots', bow:'bow',
+ chestplate:'netherite_chestplate', crossbow:'crossbow', elytra:'elytra',
+ helmet:'netherite_helmet', hoe:'netherite_hoe', leggings:'netherite_leggings',
+ mace:'mace', pickaxe:'netherite_pickaxe', shield:'shield',
+ short_blade:'netherite_sword', shovel:'netherite_shovel', spear:'netherite_spear',
+ sword:'netherite_sword', totem:'totem_of_undying', trident:'trident'
+};
+const resultIcon=id=>special.includes(id)?'legendary_'+id:baseIcons[id];
 const cards=$('#cards'),modal=$('#recipe');
 const gridIcon='<svg viewBox="0 0 16 16" fill="currentColor">'+[0,1,2,3,4,5,6,7,8].map(i=>'<rect x="'+(1+i%3*5)+'" y="'+(1+Math.floor(i/3)*5)+'" width="3.5" height="3.5" rx=".45"/>').join('')+'</svg>';
 function card(b){return '<button class="card" style="--accent:'+b.color+'" data-book="'+b.id+'"><span class="cardhead"><span class="tile">'+img(b.id)+'</span><span><b>'+b.name+'</b><span class="tools">'+b.tools+'</span></span></span><span class="desc">'+b.desc+'</span><span class="action">'+gridIcon+'Рецепт и детали<span>→</span></span></button>'}
@@ -42,9 +60,9 @@ function openBook(b){
 const showGear=(id)=>{
  const g=gear.find(x=>x.id===id);
  const spells=books.filter(b=>g.extra.split(' ').includes(b.id)||b.group===3);
- $('#gear').innerHTML=gear.map(v=>'<button data-gear="'+v.id+'" aria-pressed="'+(v===g)+'">'+v.name+'</button>').join('');
- const outcome=special.includes(id)?img('legendary_'+id):img('anvil');
- $('#formula').innerHTML='<div class="equation"><div>'+img('template')+'Легендарный шаблон</div><b>+</b><div><strong>'+g.base+'</strong></div><b>+</b><div>'+img(g.addition)+labels[g.addition]+'</div><b>→</b><div>'+outcome+'<strong>'+g.name+'</strong></div></div>'+
+ $('#gear').innerHTML=gear.map(v=>'<button data-gear="'+v.id+'" aria-pressed="'+(v===g)+'">'+img(resultIcon(v.id))+v.name+'</button>').join('');
+ const outcome=img(resultIcon(id));
+ $('#formula').innerHTML='<div class="equation"><div>'+img('template')+'Легендарный шаблон</div><b>+</b><div>'+img(baseIcons[id])+'<strong>'+g.base+'</strong></div><b>+</b><div>'+img(g.addition)+labels[g.addition]+'</div><b>→</b><div>'+outcome+'<strong>'+g.name+'</strong></div></div>'+
  (id==='totem'?'<a href="#totem">Как работают два срабатывания →</a>':'<div class="compat">Совместимые книги '+spells.map(b=>'<button class="link" data-book="'+b.id+'">'+b.name+'</button>').join(' ')+'</div>')+
  (id==='short_blade'||id==='sword'?'<a href="#blade">Сравнить урон и скорость →</a>':'');
 };
@@ -74,7 +92,7 @@ document.addEventListener('click',e=>{
 });
 const index=[
  ...books.map(b=>[b.name,'Книга','book-'+b.id,b.tools+' '+gear.filter(g=>g.extra.split(' ').includes(b.id)).map(g=>g.name).join(' ')+' '+b.desc+' книга '+recipes[b.id].map(i=>labels[i]).join(' '),b.id]),
- ...gear.map(g=>[g.name,'Кузница','gear-'+g.id,g.base+' '+labels[g.addition]+' легендарный легендарная легендарные',special.includes(g.id)?'legendary_'+g.id:'anvil']),
+ ...gear.map(g=>[g.name,'Кузница','gear-'+g.id,g.base+' '+labels[g.addition]+' легендарный легендарная легендарные',resultIcon(g.id)]),
  ['Легендарный шаблон','Верстак','template',template.map(k=>labels[k]).join(' '),'template'],
  ...surfaces.map(([id,n,r,out])=>[out,'Добыча','loot',n+' шанс дроп',r]),
  ['Душа Вардена','Добыча','warden','осколок скалк варден хранитель','soul_shard'],['Два яйца дракона','Добыча','egg','факел яйцо','dragon_egg'],['Быстрый листопад','Мир','leaves','листва листья дерево','oak_log'],
