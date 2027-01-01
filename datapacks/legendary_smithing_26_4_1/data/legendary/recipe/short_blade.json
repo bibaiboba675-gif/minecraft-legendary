@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "minecraft:netherite_sword",
+  "addition": "minecraft:amethyst_shard",
+  "result": {
+    "id": "minecraft:netherite_sword",
+    "components": {
+      "minecraft:custom_data": {
+        "legendary": true,
+        "short_blade": true
+      },
+      "minecraft:rarity": "epic",
+      "minecraft:item_name": {
+        "text": "Легендарный клинок",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:attribute_modifiers": [
+        {
+          "type": "minecraft:attack_damage",
+          "amount": 5,
+          "id": "minecraft:base_attack_damage",
+          "operation": "add_value",
+          "slot": "mainhand"
+        },
+        {
+          "type": "minecraft:attack_speed",
+          "amount": -1.6,
+          "id": "minecraft:base_attack_speed",
+          "operation": "add_value",
+          "slot": "mainhand"
+        },
+        {
+          "type": "minecraft:entity_interaction_range",
+          "amount": -0.75,
+          "id": "legendary:short_reach",
+          "operation": "add_value",
+          "slot": "mainhand"
+        }
+      ]
+    }
+  }
+}

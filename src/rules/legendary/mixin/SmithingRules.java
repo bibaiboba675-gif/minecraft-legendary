@@ -29,6 +29,7 @@ public abstract class SmithingRules {
         CustomData old=menu.getSlot(1).getItem().get(DataComponents.CUSTOM_DATA);
         CompoundTag tag=old==null ? new CompoundTag() : old.copyTag();
         tag.putBoolean("legendary",true);
+        if (Rules.marker(result,"short_blade")) tag.putBoolean("short_blade",true);
         result.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
     }
 }

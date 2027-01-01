@@ -8,7 +8,7 @@ import net.minecraft.world.item.component.CustomData;
 public final class Rules {
     private static final Set<String> CUSTOM = Set.of("runes:drill", "magnet_tools:magnet",
         "enchanted_tools:indestructible", "runes:soul", "runes:night_vision",
-        "runes:autosmelt", "runes:lumberjack", "runes:lavawalker");
+        "runes:autosmelt", "runes:lumberjack", "runes:lavawalker", "runes:reach");
     public static boolean marker(ItemStack item, String name) {
         CustomData data = item.get(DataComponents.CUSTOM_DATA);
         return data != null && data.copyTag().getBooleanOr(name, false);

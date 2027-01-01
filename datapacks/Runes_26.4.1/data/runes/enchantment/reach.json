@@ -1,0 +1,37 @@
+{
+  "description": {
+    "text": "Длинная рука",
+    "color": "dark_purple"
+  },
+  "supported_items": "#minecraft:chest_armor",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {
+    "base": 20,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 60,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "chest"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "attribute": "minecraft:block_interaction_range",
+        "id": "runes:reach_block",
+        "operation": "add_value",
+        "amount": 2.0
+      },
+      {
+        "attribute": "minecraft:entity_interaction_range",
+        "id": "runes:reach_entity",
+        "operation": "add_value",
+        "amount": 2.0
+      }
+    ]
+  }
+}

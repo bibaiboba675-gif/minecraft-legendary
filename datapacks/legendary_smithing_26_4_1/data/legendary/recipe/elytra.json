@@ -19,12 +19,6 @@
             "translate": "item.minecraft.elytra"
           }
         ]
-      },
-      "minecraft:equippable": {
-        "slot": "chest",
-        "asset_id": "legendary:obsidian_wings",
-        "equip_sound": "minecraft:item.armor.equip_elytra",
-        "damage_on_hurt": false
       }
     }
   }

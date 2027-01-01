@@ -19,11 +19,6 @@
             "translate": "item.minecraft.netherite_chestplate"
           }
         ]
-      },
-      "minecraft:equippable": {
-        "slot": "chest",
-        "asset_id": "legendary:obsidian",
-        "equip_sound": "minecraft:item.armor.equip_netherite"
       }
     }
   }

@@ -3,7 +3,7 @@
   "components": {
     "minecraft:equippable": {
       "slot": "chest",
-      "asset_id": "legendary:obsidian_wings",
+      "asset_id": "minecraft:elytra",
       "equip_sound": "minecraft:item.armor.equip_elytra",
       "damage_on_hurt": false
     }
