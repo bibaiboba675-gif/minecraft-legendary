@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legendary • Справочник игрока Minecraft 26.4.1</title>
+<meta name="description" content="Рецепты зачарованных книг и легендарных предметов для Minecraft Java 26.4.1. Кузнечный стол, редкая добыча и установка ресурспака Legendary.">
+<meta name="theme-color" content="#100e19">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css">
+<script defer src="recipes.js"></script><script defer src="guide.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="42" height="42">Legendary</a>
+<nav aria-label="Разделы справочника"><a href="#books">Зачарования</a><a href="#forge">Кузница</a><a href="#loot">Добыча</a><a href="#help">Помощь</a></nav>
+<a class="download" href="#pack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Ресурспак</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="version"><i></i>Minecraft Java <b>26.4.1</b></div>
+<h1>Справочник игрока</h1>
+<p>Рецепты книг, легендарное снаряжение и редкая добыча<br class="wide"> в сборке Legendary.</p>
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" aria-label="Найти в справочнике" id="search" placeholder="Найти чары, предмет или материал" autocomplete="off" aria-controls="results" aria-expanded="false" role="combobox"><kbd>/</kbd>
+<div id="results" role="listbox" hidden></div></div></div>
+</section>
+<div class="wrap">
+<section id="books">
+<div class="row"><h2>Зачарования <small>9</small></h2>
+<div id="filters" role="group" aria-label="Тип зачарования"><button aria-pressed="true">Все</button><button>Инструменты</button><button>Броня</button><button>Универсальные</button></div></div>
+<p class="intro">Скрафти книгу на верстаке, затем соедини её с предметом на наковальне.</p>
+<div id="cards" class="grid"></div>
+<aside><img src="assets/anvil.svg" alt=""> <div><strong>Сколько чар можно совместить?</strong><p>На обычный предмет с прочностью через наковальню можно наложить одно зачарование сборки. На легендарный — все совместимые. Ванильные чары в этот лимит не входят.</p></div></aside>
+</section>
+<section id="forge">
+<h2>Легендарная кузница <small>18</small></h2>
+<p class="intro">Начни с шаблона. Для каждого улучшения понадобится новый экземпляр.</p>
+<div class="panel template" id="template">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; Верстак</div><h3>Легендарный кузнечный шаблон</h3>
+<p>Положи по одному ингредиенту в любые пять ячеек. Обычный осколок эха не подойдёт — нужен <a href="#warden">осколок души Вардена</a>.</p><div id="ingredients"></div>
+<details class="materials"><summary>Где взять ингредиенты?</summary>
+<p>Шаблон незеритового улучшения ищи в сундуках развалин бастиона. Тяжёлое ядро можно получить из зловещего хранилища в камерах испытаний. Звезду Незера добывают после победы над Иссушителем.</p>
+<p>Осколок души выпадает из <a href="#warden">Вардена</a>. Перед крафтом <a href="#egg">удвой яйцо дракона</a>, чтобы сохранить запасное.</p></details></div>
+<div id="templateGrid"></div></div>
+<div class="panel forge" id="smith"><div class="eyebrow">02 &nbsp; / &nbsp; Кузнечный стол</div>
+<h3>Выбери результат</h3>
+<div id="gear" role="group" aria-label="Легендарные предметы"></div>
+<div id="formula" aria-live="polite"></div>
+<p>Улучшай обычный предмет. Чары, износ и пользовательское имя сохраняются. Повторно улучшить легендарную вещь нельзя.</p></div>
+<div class="duo">
+<article class="panel" id="blade"><h3>Меч или клинок?</h3>
+<p>В выживании без дополнительных эффектов клинок быстрее, но требует подойти ближе.</p>
+<table><thead><tr><th>Характеристика</th><th>Меч</th><th>Клинок</th></tr></thead>
+<tbody><tr><td>Урон</td><td>8</td><td>6</td></tr><tr><td>Ударов в секунду</td><td>1,6</td><td>2,4</td></tr>
+<tr><td>Дальность удара</td><td>3 блока</td><td>2,25 блока</td></tr></tbody></table>
+</article>
+<article class="panel" id="totem"><h3>Две жизни тотема</h3>
+<p>Держи легендарный тотем в любой руке. При первом спасении он останется у тебя, а в названии счётчик сменится с 2 на 1. При втором тотем исчезнет.</p>
+<p>Условия срабатывания такие же, как у обычного тотема. В рюкзаке он не спасёт.</p>
+<button class="link" data-gear="totem">Показать рецепт →</button></article></div>
+</section>
+<section id="loot">
+<h2>Добыча и мир</h2>
+<p class="intro">Копай киркой. К обычной добыче может добавиться один редкий предмет.</p>
+<div id="drops" class="grid"></div>
+<p class="muted">Шанс считается для каждого блока отдельно. «Удача» его не повышает. С «Шёлковым касанием» бонус тоже возможен.</p>
+<div class="grid">
+<article class="panel" id="warden"><img class="big" src="assets/soul_shard.svg" alt=""><h3>Душа Вардена</h3><p>Варден оставляет скалковый катализатор и один мерцающий «Осколок души Вардена». Сохрани осколок для легендарного шаблона. Переименование обычного осколка эха не сработает.</p><a href="#template">Крафт шаблона →</a></article>
+<article class="panel" id="egg"><img class="big" src="assets/dragon_egg.svg" alt=""><h3>Два яйца дракона</h3><ol><li>Оставь опорный блок прямо под яйцом.</li><li>Под опорой поставь обычный факел на пол.</li><li>Сломай опору, чтобы яйцо упало на факел. Подбери два яйца.</li></ol><p>Одно можно потратить на шаблон, а второе сохранить.</p></article>
+<article class="panel" id="leaves"><img class="big" src="assets/oak_log.svg" alt=""><h3>Быстрый листопад</h3><p>Сруби все брёвна, поддерживающие крону. Естественная листва рядом с тобой быстро осыплется с добычей даже без «Лесоруба».</p><p>Поставленные игроком листья и вода сохраняются. Если верхушка далеко, подойди ближе.</p></article>
+</div></section>
+<section id="pack">
+<div class="panel pack"><div><div class="eyebrow">Для Minecraft Java 26.4.1</div><h2>Ресурспак Legendary</h2>
+<p>Меняет вид четырёх легендарных предметов. Голубой трезубец сохраняет свою модель в полёте и при возврате на сервере с Legendary Rules 1.2.0.</p>
+<a class="download solid" href="https://raw.githubusercontent.com/bibaiboba675-gif/minecraft-legendary/main/resourcepacks/legendary_sword_test_26_4_1.zip" download>Скачать ресурспак ↓</a></div>
+<div id="gallery"></div></div></section>
+<section id="help"><h2>Помощь</h2>
+<details open><summary>Как подключить текстуры?</summary><p>Скачай ZIP выше. В Minecraft открой «Настройки» → «Наборы ресурсов» → «Открыть папку». Положи туда архив целиком, включи его в игре и нажми «Готово». Старое имя файла с упоминанием меча относится ко всему паку. Для перезагрузки текстур нажми F3 + T.</p></details>
+<details><summary>Нужен ли мод для игры на сервере?</summary><p>Можно зайти с обычного клиента Java 26.4.1. Сервер отвечает за механику, ресурспак на клиенте — за внешний вид. Для одиночной игры понадобится Fabric с модом Legendary Rules и датапаками в папке мира.</p></details>
+<details><summary>Почему не срабатывают чары при добыче?</summary><p>Проверь режим выживания, совместимость и предмет в основной руке. Дождись разрушения блока, не переключая инструмент. «Магнит» не освобождает место в заполненном инвентаре, а для «Автоплавки» нужен подходящий рецепт печи.</p></details>
+<details><summary>Как получить все книги командой?</summary><p>С правами на команды введи в чат <code>/function runes:books</code>. Ты получишь девять книг, включая «Лавоход I». Для второго уровня соедини две одинаковые книги первого уровня на наковальне.</p></details>
+<details><summary>Как установить сборку и настроить обновления?</summary><p>На выделенном сервере нужны Fabric Loader 0.20.1, Java 25, Python 3.10+ и Git. Установи Fabric для 26.4.1, запусти сервер один раз, останови его и сохрани резервную копию мира.</p><p>Положи <a href="https://raw.githubusercontent.com/bibaiboba675-gif/minecraft-legendary/main/start.py">start.py</a> рядом с <code>fabric-server-launch.jar</code>. Запускай из папки сервера командой <code>python start.py --auto --jvm=-Xmx4G</code>. Если имя мира отличается от <code>world</code>, добавь <code>--world "Имя папки"</code>. Для другого имени JAR укажи <code>--jar имя.jar</code>.</p><p>С флагом <code>--auto</code> проверка идёт каждые две минуты. При изменении модов будет предупреждение за пять минут до перезапуска. Датапаки перечитываются на ходу, но для регистрации новых чар нужен обычный рестарт. Ресурспак игроки обновляют отдельно.</p><p>Для отката останови сервер и выполни <code>python start.py --rollback</code> с теми же параметрами мира и JAR. Откат восстанавливает только файлы сборки. Сам мир нужно резервировать отдельно.</p></details>
+</section></div></main>
+<footer><div class="wrap"><span>Legendary · Неофициальный справочник для Minecraft Java</span><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="recipe" aria-labelledby="modalName"><button class="close" aria-label="Закрыть">×</button><div id="body"></div></dialog>
+</body></html>
