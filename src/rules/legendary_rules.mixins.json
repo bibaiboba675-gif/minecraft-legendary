@@ -7,7 +7,9 @@
     "AnvilRules",
     "SmithingRules",
     "CraftingRules",
-    "TotemRules"
+    "TotemRules",
+    "FlightDisplay",
+    "TridentFlight"
   ],
   "injectors": {
     "defaultRequire": 1
